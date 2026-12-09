@@ -96,7 +96,7 @@ async function handle(req,env){
  if(p==='/api/admin/settings'){
   if(!requireRole('settings'))return json({error:'Forbidden'},403);
   if(m==='GET')return json(await settings(env));
-  if(m==='PUT'){const d=await body(req);for(const [k,v] of Object.entries(d)){if(!['school_name','location','motto','phone','email','address','admissions_open'].includes(k))continue;await env.DB.prepare('INSERT INTO site_settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP').bind(k,String(v).slice(0,500)).run();}return json({ok:true});}
+  if(m==='PUT'){const d=await body(req);for(const [k,v] of Object.entries(d)){if(!['school_name','location','motto','phone','email','address','admissions_open','logo_key'].includes(k))continue;await env.DB.prepare('INSERT INTO site_settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=CURRENT_TIMESTAMP').bind(k,String(v).slice(0,500)).run();}return json({ok:true});}
  }
  if(p==='/api/admin/staff'){
   if(!can(user,['super_admin']))return json({error:'Forbidden'},403);
