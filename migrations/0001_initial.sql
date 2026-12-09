@@ -30,4 +30,4 @@ CREATE TABLE IF NOT EXISTS rate_limits (
 INSERT OR IGNORE INTO site_settings(key,value) VALUES
  ('school_name','HILTON JUNIOR SCHOOL'),('location','Jinja Northern Division'),
  ('motto','In God We Trust'),('phone','+256 780 545167'),('email',''),
- ('address','Jinja Northern Division, Uganda'),('admissions_open','true');
+ ('address','Jinja Northern Division, Uganda'),('admissions_open','true'),('logo_key','');
